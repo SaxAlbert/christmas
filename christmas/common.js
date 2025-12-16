@@ -37,6 +37,7 @@ tableselector.addEventListener('change',function (e){
  */
 function initCheckbox(checkboxElem){
     changeCheckboxValue(checkboxElem)
+
 }
 
 /**
@@ -55,19 +56,19 @@ function changeCheckboxValue(checkbox){
     /**
      * @type {HTMLInputElement}
      */
-    const mano2=document.getElementById('mano2')
+    const mano2=checkbox.parentElement.parentElement.querySelector('#mano2')
     /**
      * @type {HTMLInputElement}
      */
-    const muszak2=document.getElementById('muszak2')
+    const muszak2=checkbox.parentElement.parentElement.querySelector('#muszak2')
     const a=checkbox.checked
     if(!a){
-        mano2.disabled
-        muszak2.disabled
+        mano2.disabled=true;
+        muszak2.disabled=true;
     }
     else{
-        mano2.remove(disabled)
-        muszak2.remove(disabled)
+        mano2.disabled=false
+        muszak2.disabled=false
     }
 }
 
@@ -145,15 +146,21 @@ function createoption(selectElement, label, value = "") {
  * @returns {void}
  */
 function createNewElement(obj, form, array) {
-
+    const select = getSelectElement();
+    createoption(select, obj.who1, obj.who1);
+    if(obj.who2) {
+        createoption(select, obj.who2, obj.who2);
+    }
     // ez egy ismerős rész, ehhez nem kell nyúlni
     array.push(obj);
     renderTbody(array);
     form.reset();
     // ismerős rész vége
-
+    const masodikmano = form.querySelector('#masodikmano');
+    if(masodikmano){
+        changeCheckboxValue(masodikmano);
+    }
 }
-
 /**
  * 
  * Mivel a műszakválasztó 1,2 vagy 3 elemet vesz fel,
@@ -169,5 +176,13 @@ function createNewElement(obj, form, array) {
  */
 function mapMuszak(muszakValue){
     console.log(muszakValue);
+    if(muszakValue==1){
+        muszakValue="Délelöttös"
+    }
+    if (muszakValue==2) {
+        muszakValue="Délutános"
+    } else {
+        muszakvalue="Éjszakai"
+    }
     return muszakValue;
 }
